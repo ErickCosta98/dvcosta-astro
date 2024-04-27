@@ -1,0 +1,26 @@
+---
+ import SocialMedia from "@/components/SocialMedia.astro"
+import { useTranslations,getLangFromUrl } from "@/i18n/utils"
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+
+
+
+<footer class="w-full animate-blurred-fade-in animate-duration-700 animate-delay-250 animate-steps-modern  flex flex-col items-center justify-center h-[5%] p-[2%]">
+        
+    <SocialMedia />
+    {/* copyrith */}
+    <div class="flex items-center flex-wrap justify-center mt-5 ">
+    <p class="text-center text-sm text-gray-500 " >
+      © {new Date().getFullYear()} Erick Hernandez. {t("Copy")}.
+    </p>
+    <div class="p-4 flex">
+       <img src="/astro-logo.svg" alt="astro" width="60" height="30" class="text-gray-200 mr-2" />
+       <img src="/vercel.svg" alt="vercel" width="50" height="30" class="text-gray-200" />
+      </div>
+      </div>
+    
+  </footer>

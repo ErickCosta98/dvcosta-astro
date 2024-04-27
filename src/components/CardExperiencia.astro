@@ -1,7 +1,7 @@
 ---
- import { getLangFromUrl } from "../i18n/utils"
- import { useTranslations } from "../i18n/utils"
- import {experiencia} from "../data/experiencia.astro";
+ import { getLangFromUrl } from "@/i18n/utils"
+ import { useTranslations } from "@/i18n/utils"
+ import {experiencia} from "@/data/experiencia.astro";
  const lang = getLangFromUrl(Astro.url);
 
  const t = useTranslations(lang);
