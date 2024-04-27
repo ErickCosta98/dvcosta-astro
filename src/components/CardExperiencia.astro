@@ -1,0 +1,37 @@
+---
+ import { getLangFromUrl } from "../i18n/utils"
+ import { useTranslations } from "../i18n/utils"
+ import {experiencia} from "../data/experiencia.astro";
+ const lang = getLangFromUrl(Astro.url);
+
+ const t = useTranslations(lang);
+ //obtener el array de experiencia del archivo experiencia.astro 
+ const experience = experiencia[lang];
+---
+{
+    experience.map((exp,index) =>{
+        return(
+            <div class="flex flex-row w-full">
+                <div class={index < experience.length - 1 ? "text-start m-0 p-5 w-full uppercase text-balance border-b-2 border-primary" : "text-start m-0 p-5 w-full uppercase text-balance"}>
+                    <h1 class="text-balance text-2xl ">{exp.puesto}</h1>
+                    <p class="text-balance font-semibold text-xl">{exp.empresa}</p>
+                    <p class="text-balance text-xs font
+                    -extralight"><span class="text-balance text-sm font-semibold">{exp.fecha}</span>  {exp.ubicacion} </p>
+                    <p class="text-balance text-sm font-semibold ">{t("responsabilidades")}:</p>
+                    <ul class="list-disc ml-5">
+                        {exp.responsabilidades.map((res, index) => (
+                            <li  class="text-sm" >{res}</li>
+                        ))}
+                    </ul>
+                </div>
+                <div class="flex flex-col justify-center items-center p-0 m-0 " >
+                    <div class="w-1 m-0 p-0 h-full md:h-full bg-primary"></div>          
+                    {exp.fecha.toUpperCase().includes('PRESENT') ?  <div class="w-5 m-0 p-0 h-10 rounded-full border-2 border-primary "></div> 
+                    : <div class="w-5 m-0 p-0 h-10 rounded-full border-2 border-primary  bg-primary"></div>}
+                    <div class="w-1 m-0 p-0 h-full md:h-full bg-primary"></div>
+                </div>
+            </div>
+        )
+    })
+}
+

@@ -1,0 +1,50 @@
+---
+    import {getLangFromUrl} from '../i18n/utils';
+    import { useTranslations } from '../i18n/utils';
+    import CardExperiencia from '../components/CardExperiencia.astro';
+    import CardSkill from '../components/CardSkill.astro';
+    
+    const lang  = getLangFromUrl(Astro.url);
+    const t = useTranslations(lang);
+---
+
+
+
+<section class="my-20 flex flex-col justify-center items-center gap-y-10 font-medium text-primary animate-blurred-fade-in animate-duration-700 animate-delay-250 animate-steps-modern " >
+    <a href={`/${lang}`}>
+        <h1 class="text-7xl font-semibold text-primary  animate-fade-in">dvCosta</h1>
+    </a>
+<fieldset
+    class="flex items-center justify-center border-y-2 border-primary px-10 py-10 text-xl   md:max-w-2xl md:flex-grow md:px-0 md:py-12"
+>
+    <legend class="text-3xl ml-[10%]">{t("About")}</legend>
+    <h3 class="text-balance text-center ">{t("AboutText")}</h3>
+</fieldset>
+
+<fieldset
+    class="flex flex-col items-center justify-center border-y-2 border-primary px-10 py-10  text-xl  md:max-w-2xl md:flex-wrap md:px-0 md:py-12"
+>
+    <legend class="text-3xl text-balance ml-[10%]">{t("Work")}</legend>
+    <h3 class="text-balance text-center">{t("WorkText")}</h3>
+    <div class="flex flex-col items-center justify-center text-sm w-full mt-5">
+        <CardExperiencia />
+    </div>
+</fieldset>
+<fieldset
+    class="flex flex-wrap gap-1 items-center justify-center border-y-2 border-primary px-10 py-10  text-xl  md:max-w-2xl  md:px-0 md:py-12"
+>
+    <legend class="text-3xl text-balance ml-[10%]">{t("Skills")}</legend>
+    <CardSkill  />
+</fieldset>
+
+    {/* boton para descargar cv que se encuentra en la carpeta public  */}
+
+    <a
+        href="/cv.pdf"
+        download
+        class="bg-transparent  text-primary font-semibold border-primary border-2  py-1 px-5 rounded-md  hover:bg-zinc-500 hover:bg-opacity-20 focus:bg-opacity-20"
+    >
+        {t("DownloadCV")}
+    </a>
+
+</section>

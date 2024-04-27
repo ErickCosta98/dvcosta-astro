@@ -1,13 +1,16 @@
 ---
+
+import { getLangFromUrl } from '../i18n/utils';
+import LanguagePicker from '../components/LanguagePicker.astro';
 interface Props {
 	title: string;
 }
-
+const lang = getLangFromUrl(Astro.url);
 const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content="Astro description" />
@@ -15,6 +18,7 @@ const { title } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		
 	</head>
 	<body>
 		<slot />
@@ -22,30 +26,39 @@ const { title } = Astro.props;
 </html>
 <style is:global>
 	:root {
-		--accent: 136, 58, 234;
-		--accent-light: 224, 204, 250;
-		--accent-dark: 49, 10, 101;
-		--accent-gradient: linear-gradient(
-			45deg,
-			rgb(var(--accent)),
-			rgb(var(--accent-light)) 30%,
-			white 60%
-		);
+  
+		--color-primary: #000; 
+		/* --color-primary: #333;  */
+
+		--color-secondary: #ddd;
+
+		--background-color: #bbb;
+
+		--bg: #bbb;
+		--clr-1: #00c2ff;
+		--clr-2: #33ff8c;
+		--clr-3: #ffc640;
+		--clr-4: #e54cff;
+
+		--blur: 1rem;
+		--fs: clamp(3rem, 8vw, 12rem);
+		--ls: clamp(-1.75px, -0.25vw, -3.5px);
 	}
-	html {
+	.grecaptcha-badge { visibility: hidden; }
+	body {
+		background-color: var(--bg);
+		columns: var(--color-primary);
+		font-family: "Inter", "DM Sans", Arial, sans-serif;
+		scroll-behavior: smooth;
+		padding: 10px;
+	}
+	/* html {
 		font-family: system-ui, sans-serif;
 		background: #13151a;
 		background-size: 224px;
-	}
-	code {
-		font-family:
-			Menlo,
-			Monaco,
-			Lucida Console,
-			Liberation Mono,
-			DejaVu Sans Mono,
-			Bitstream Vera Sans Mono,
-			Courier New,
-			monospace;
-	}
+	} */
+	.social-icon{ 
+    width: 2rem;
+    height: 2rem;
+  }
 </style>

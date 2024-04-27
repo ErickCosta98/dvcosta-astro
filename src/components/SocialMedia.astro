@@ -1,0 +1,15 @@
+---
+import {socialMedia} from "../data/socilaMedia.astro";
+
+console.log(socialMedia);
+---
+<div class="flex justify-center items-center">
+    {socialMedia.map((media) => (
+      <a  href={media.url} target="_blank"  class="mr-4  hover:scale-125 "  >
+        <img src={media.icon} alt={media.name} class="social-icon" />
+      </a>
+    ))}
+</div>
+
+
+

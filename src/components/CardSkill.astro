@@ -1,0 +1,10 @@
+---
+import { skills } from '../data/skills.astro'
+---
+
+{skills.map((skill, index) => (
+    <div 
+    class="relative grid select-none items-center whitespace-nowrap rounded-lg bg-secondary py-1.5 px-3 font-sans text-xs font-bold uppercase">
+    <span>{skill.name}</span>
+  </div>
+))}
