@@ -1,7 +1,30 @@
 ---
 import { defaultLang } from '../i18n/ui';
 
-return Astro.redirect(`/${defaultLang}/`);
+
 ---
 
+<input type="hidden" id="lang" value={ defaultLang }>
 
+<!-- centrar icono de loading y para rediccionar -->
+<img src="/icons/loading.gif" alt="loading" class="loading" id="loading">
+
+
+
+<style>
+  .loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+</style>
+
+<script>
+    const lang = document.getElementById("lang") as HTMLInputElement;
+    
+    //esperar 10 segundos para redireccionar
+    setTimeout(() => {
+        window.location.href = `/${lang.value}/`;    
+    }, 2000);
+</script>
