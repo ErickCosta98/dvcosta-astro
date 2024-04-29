@@ -1,5 +1,5 @@
 ---
-
+import { ViewTransitions } from 'astro:transitions';
 import { getLangFromUrl } from '@/i18n/utils';
 import  SpeedInsights  from "@vercel/speed-insights/astro"
 interface Props {
@@ -17,8 +17,9 @@ const { title } = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
+		<meta name="view-transition" content="same-origin" />
 		<title>{title}</title>
-		
+		<ViewTransitions />
 	</head>
 	<body>
 		<SpeedInsights/>
@@ -66,4 +67,45 @@ const { title } = Astro.props;
 body::-webkit-scrollbar {
   display: none;
 }
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes shrink-x {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+::view-transition-old(figure-caption),
+::view-transition-new(figure-caption) {
+  height: auto;
+  right: 0;
+  left: auto;
+  transform-origin: right center;
+}
+
+::view-transition-old(figure-caption) {
+  animation: 0.25s linear both shrink-x;
+}
+
+::view-transition-new(figure-caption) {
+  animation: 0.25s 0.25s linear both grow-x;
+}
+
 </style>
+
+<script>
+	// import { startViewTransition } from "@/utils/viewTransitions";
+
+	// startViewTransition();
+  </script>
+  

@@ -9,35 +9,13 @@ const currentLang = getLangFromUrl(Astro.url);
   {langs.map(([lang, label]) => (
   //si el idioma es el actual se subraya
   //si el idioma no es el actual se muestra el boton normal
-        <button
+        <a
+          href={ `/${lang}` }
           id="lang-button"
           data-lang={lang}
           class={currentLang === lang ? 'mr-2 underline' : 'mr-2'}
         >
           {lang}
-        </button>
+        </a>
   ))}
 </div>
-
-
-<script>
-
-  //agregar un evento click a cada boton de idioma
-  document.querySelectorAll('#lang-button').forEach((button, index) => {
-    button.addEventListener('click', () => {
-      const lang = button.getAttribute('data-lang');
-      changeLang(lang);
-    });
-  });
-
-  //cambiar el idioma de la pagina
-  function changeLang(lang) {
-    const url =  window.location.href;
-    const urlParts = url.split('/');
-    const currentLang = urlParts[3];
-    const newUrl = url.replace(`/${currentLang}/`, `/${lang}/`);
-    window.location.href = newUrl;
-  }
-    
-
-</script>
