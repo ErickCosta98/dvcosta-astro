@@ -1,0 +1,21 @@
+---
+import ExperienceItem from "./ExperienceItem.astro"
+import { getLangFromUrl } from "@/i18n/utils"
+ import { useTranslations } from "@/i18n/utils"
+ import {experiencia} from "@/data/experiencia.astro";
+ const lang = getLangFromUrl(Astro.url);
+
+ const t = useTranslations(lang);
+ //obtener el array de experiencia del archivo experiencia.astro 
+ const experience = experiencia[lang];
+---
+
+<ol class="relative mt-16">
+  {
+    experience.map((experiencie) => (
+      <li class="">
+        <ExperienceItem {...experiencie} />
+      </li>
+    ))
+  }
+</ol>

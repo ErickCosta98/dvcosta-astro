@@ -1,7 +1,7 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
-import { getLangFromUrl } from '@/i18n/utils';
-import  SpeedInsights  from "@vercel/speed-insights/astro"
+import { ViewTransitions } from "astro:transitions";
+import { getLangFromUrl } from "@/i18n/utils";
+import SpeedInsights from "@vercel/speed-insights/astro";
 interface Props {
 	title: string;
 }
@@ -21,91 +21,98 @@ const { title } = Astro.props;
 		<title>{title}</title>
 		<ViewTransitions />
 	</head>
-	<body>
-		<SpeedInsights/>
+	<body class="realtive text-white  bg-gray-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]">
+		<div
+			class="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+		>
+		</div>
+		<SpeedInsights />
 		<slot />
-	</body>
+	</body><style is:global>
+		:root {
+			--color-primary: #000;
+			/* --color-primary: #333;  */
+
+			--color-secondary: #ddd;
+
+			--background-color: #bbb;
+
+			--bg: #bbb;
+			--clr-1: #00c2ff;
+			--clr-2: #33ff8c;
+			--clr-3: #ffc640;
+			--clr-4: #e54cff;
+
+			--blur: 1rem;
+			--fs: clamp(3rem, 8vw, 12rem);
+			--ls: clamp(-1.75px, -0.25vw, -3.5px);
+		}
+		.grecaptcha-badge {
+			visibility: hidden;
+		}
+		html {
+			font-family: "Onest Variable", system-ui, sans-serif;
+			scroll-behavior: smooth;
+		}
+		body {
+			color: rgba(17, 17, 17, 0.9);
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+			overscroll-behavior: none;
+		}
+		#header-nav {
+			animation: blur linear both 0.5s;
+			animation-timeline: scroll();
+			animation-range: 0 500px;
+		}
+		.social-icon {
+			width: 2rem;
+			height: 2rem;
+			fill: #fff;
+		}
+		/* ocultar el scroll */
+		body::-webkit-scrollbar {
+			display: none;
+		}
+		@keyframes grow-x {
+			from {
+				transform: scaleX(0);
+			}
+			to {
+				transform: scaleX(1);
+			}
+		}
+
+		@keyframes shrink-x {
+			from {
+				transform: scaleX(1);
+			}
+			to {
+				transform: scaleX(0);
+			}
+		}
+
+		::view-transition-old(figure-caption),
+		::view-transition-new(figure-caption) {
+			height: auto;
+			right: 0;
+			left: auto;
+			transform-origin: right center;
+		}
+
+		::view-transition-old(figure-caption) {
+			animation: 0.25s linear both shrink-x;
+		}
+
+		::view-transition-new(figure-caption) {
+			animation: 0.25s 0.25s linear both grow-x;
+		}
+	</style>
+
+	<script>
+		// import { startViewTransition } from "@/utils/viewTransitions";
+
+		// startViewTransition();
+	</script>
 </html>
-<style is:global>
-	:root {
-  
-		--color-primary: #000; 
-		/* --color-primary: #333;  */
-
-		--color-secondary: #ddd;
-
-		--background-color: #bbb;
-
-		--bg: #bbb;
-		--clr-1: #00c2ff;
-		--clr-2: #33ff8c;
-		--clr-3: #ffc640;
-		--clr-4: #e54cff;
-
-		--blur: 1rem;
-		--fs: clamp(3rem, 8vw, 12rem);
-		--ls: clamp(-1.75px, -0.25vw, -3.5px);
-	}
-	.grecaptcha-badge { visibility: hidden; }
-	body {
-		background-color: var(--bg);
-		columns: var(--color-primary);
-		font-family: "Inter", "DM Sans", Arial, sans-serif;
-		scroll-behavior: smooth;
-		padding: 10px;
-	}
-	/* html {
-		font-family: system-ui, sans-serif;
-		background: #13151a;
-		background-size: 224px;
-	} */
-	.social-icon{ 
-    width: 2rem;
-    height: 2rem;
-  }
-  /* ocultar el scroll */
-body::-webkit-scrollbar {
-  display: none;
-}
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes shrink-x {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0);
-  }
-}
-
-::view-transition-old(figure-caption),
-::view-transition-new(figure-caption) {
-  height: auto;
-  right: 0;
-  left: auto;
-  transform-origin: right center;
-}
-
-::view-transition-old(figure-caption) {
-  animation: 0.25s linear both shrink-x;
-}
-
-::view-transition-new(figure-caption) {
-  animation: 0.25s 0.25s linear both grow-x;
-}
-
-</style>
-
-<script>
-	// import { startViewTransition } from "@/utils/viewTransitions";
-
-	// startViewTransition();
-  </script>
-  

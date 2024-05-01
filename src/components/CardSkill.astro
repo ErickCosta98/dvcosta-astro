@@ -2,9 +2,9 @@
 import { skills } from '@/data/skills.astro'
 ---
 
-{skills.map((skill, index) => (
+  {skills.map((skill, index) => (
     <div 
-    class="relative grid select-none items-center whitespace-nowrap rounded-lg bg-secondary py-1.5 px-3 font-sans text-xs font-bold uppercase">
+    class="inline-flex items-center justify-center gap-2 px-4 m-1 py-1 text-gray-800 transition bg-gray-100 border border-gray-300 rounded-full dark:bg-gray-800 dark:border-gray-600 dark:text-white focus-visible:ring-yellow-500/80 text-md   group max-w-fit ">
     <span>{skill.name}</span>
   </div>
 ))}

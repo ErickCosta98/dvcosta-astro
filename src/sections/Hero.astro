@@ -1,0 +1,43 @@
+---
+import Badge from "@/components/Badge.astro";
+import SocialPill from "@/components/SocialPill.astro";
+import MailIcon from "@/components/icons/Mail.astro";
+import LinkedInIcon from "@/components/icons/LinkedIn.astro";
+import { getLangFromUrl } from "@/i18n/utils";
+import { useTranslations } from "@/i18n/utils";
+
+const  t  = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<div class="max-w-xl">
+    
+    <h1
+      class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
+    >
+     {t("Greeting")} 
+    </h1>
+    <p
+    set:html={ t("GreetingText")}      class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
+    >
+    <p/>
+      
+    <nav class="flex flex-wrap gap-4 mt-8">
+      <SocialPill href="mailto:erickhcosta98@gmail.com">
+        <MailIcon class="size-4" />
+        {t("ContactMe")}
+      </SocialPill>
+      <SocialPill href="https://www.linkedin.com/in/erick-hcosta">
+        <LinkedInIcon class="size-4" />
+        LinkedIn
+      </SocialPill>
+    </nav>
+    <!-- <div class="flex gap-4 mb-4">
+      <a
+        href="/cv.pdf"
+        download
+        class="flex items-center transition md:justify-center md:hover:scale-105"
+      >
+        <Badge>{t("DownloadCV")}</Badge>
+      </a>
+    </div> -->
+  </div>

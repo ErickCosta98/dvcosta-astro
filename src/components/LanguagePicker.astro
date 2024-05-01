@@ -1,21 +1,104 @@
 ---
 import { languages } from '@/i18n/ui';
 import {getLangFromUrl} from '@/i18n/utils';
+import { useTranslations } from '@/i18n/utils';
+const lang = getLangFromUrl(Astro.url);
+const  t  = useTranslations(lang);
 
 const langs = Object.entries(languages);
-const currentLang = getLangFromUrl(Astro.url);
 ---
-<div class='absolute top-0 right-0 m-3'>
-  {langs.map(([lang, label]) => (
-  //si el idioma es el actual se subraya
-  //si el idioma no es el actual se muestra el boton normal
-        <a
-          href={ `/${lang}` }
-          id="lang-button"
-          data-lang={lang}
-          class={currentLang === lang ? 'mr-2 underline' : 'mr-2'}
+
+<div class="relative ml-1 mr-1">
+  <button
+    id="idioma-toggle-btn"
+    class="appearance-none border-none flex hover:scale-125 transition"
+  >
+    <span class="sr-only">{t("SelectLanguage")}</span>
+    {
+      langs.map(([lang, label]) => (
+        <span
+          class="idioma-toggle-icon size-5 transition-all"
+          id={lang}
         >
           {lang}
-        </a>
-  ))}
+        </span>
+        
+      ))
+    }
+  </button>
+  <div
+    id="idiomas-menu"
+    class="absolute hidden scale-80 top-8 right-0 text-sm p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+  >
+    <ul>
+      {
+        langs.map(([lang, label]) => (
+          <li data-lang={lang} class="idiomas-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
+
+              {label}
+          </li>
+        ))
+        
+      }
+    </ul>
+  </div>
 </div>
+
+
+<style>
+  #idiomas-menu.open {
+    display: inline;
+    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  @keyframes scale-up-center {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+
+
+<script >
+  var lang =  window.location.href.split("/")[3]
+  const idiomasMenu = document.getElementById("idiomas-menu")
+
+
+  const updateIcon = (lenguage) => {
+    document.querySelectorAll(".idioma-toggle-icon").forEach((element) => {
+      element.style.scale = element.id === lenguage ? "1" : "0"
+    })
+  }
+
+ 
+
+  updateIcon(lang)
+
+  document.addEventListener("click", () => idiomasMenu.classList.remove("open"))
+
+  document.getElementById("idioma-toggle-btn").addEventListener("click", (e) => {
+    e.stopPropagation()
+    const isClosed = !idiomasMenu.classList.contains("open")
+    idiomasMenu.classList[isClosed ? "add" : "remove"]("open")
+  })
+
+  document.querySelectorAll(".idiomas-menu-option").forEach((element) => {
+    element.addEventListener("click", (e) => {
+      e.stopPropagation()
+      //obetner el data-lang del elemento
+      const lang = e.target.getAttribute("data-lang")
+      //cambiar navegar a la pagina con el idioma seleccionado
+      window.location.href = `/${lang}`
+      //actualizar el icono
+      updateIcon(lang)
+      
+    })
+  })
+</script>
