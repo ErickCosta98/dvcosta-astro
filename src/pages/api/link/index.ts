@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ request }) => {
         return getLinks(user.id);
 
     }catch(error){
-        return new Response(error.message, {status: 500});
+        return new Response(error.message, {status: 400});
     }
 
 }
