@@ -33,3 +33,14 @@ export const createLink = async (url: string, shortUrl: string, userId:number) =
         throw new Error(error.message);
     }
 }
+
+//obtener todos los links de un usuario
+export const getLinks = async (userId:number) => {
+    try{
+        const linksList = await db.select().from(links).where(eq(links.user_id, userId));
+        return new Response(JSON.stringify(linksList), {status: 200});
+    }
+    catch(error){
+        throw new Error(error.message);
+    }
+}

@@ -7,7 +7,7 @@ import Layout from "@/layouts/Layout.astro";
     <Session>
         <main class="z-[5] w-full">
             <!-- pagina para registrar un url y acortarla -->
-            <section class="flex items-center justify-center h-screen">
+            <section class="flex flex-col items-center justify-center h-screen">
                 <div class="bg-[#030712] p-8 rounded-lg shadow-lg w-96">
                 <h1 class="text-4xl font-bold text-center">ShotUrl 🔗 </h1>
                 <p class="text-center">Acorta tus urls de manera sencilla</p>
@@ -22,13 +22,19 @@ import Layout from "@/layouts/Layout.astro";
                     <p class="text-center">Tu link acortado es:</p>
                 </div>
                 </div>
+                <!-- mostrar los links acortados del usuario -->
+                <div class="bg-[#0e1022] p-8 rounded-lg shadow-lg w-96">
+                <h1 class="text-4xl font-bold text-center">Tus links acortados</h1>
+                <ul id="links" class="mt-4">
+                    <!-- links acortados -->
+                </ul>
+
             </section>
-            <!-- section para mostrar el link -->
         </main>
     </Session>
 </Layout>
 
-<script>
+<script is:inline>
     // script para acortar la url
     document.querySelector('form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -60,3 +66,34 @@ import Layout from "@/layouts/Layout.astro";
             alert('Ocurrio un error al acortar la url');
         }
     });
+
+
+    //obtener los links acortados del usuario
+    window.addEventListener('load', async () => {
+        //obtener el token en el localstorage
+        const token = localStorage.getItem('token');
+        const response = await fetch('/api/link', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        if(response.ok) {
+            const data = await response.json();
+            const links = document.querySelector('#links');
+            const urlActual = window.location.href;
+            data.forEach(link => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `${urlActual}/${link.shortUrl}`;
+                a.textContent = `${urlActual}/${link.shortUrl}`;
+                li.appendChild(a);
+                links.appendChild(li);
+            });
+        }else{
+            alert('Ocurrio un error al obtener los links');
+        }
+    });
+</script>
