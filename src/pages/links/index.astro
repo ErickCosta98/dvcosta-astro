@@ -63,7 +63,15 @@ import Layout from "@/layouts/Layout.astro";
             link.textContent = `${urlActual}/${data.shortUrl}`;
             document.querySelector('#linkShort').appendChild(link);
         }else{
-            alert('Ocurrio un error al acortar la url');
+            response.json().then(data => {
+                if(data.message == 'Token expired')
+                {
+                    alert('Tu sesion ha expirado');
+                    window.localStorage.removeItem('token');
+                    window.location.href = '/login';
+                }
+                alert(data.message);
+            });
         }
     });
 
@@ -93,7 +101,15 @@ import Layout from "@/layouts/Layout.astro";
                 links.appendChild(li);
             });
         }else{
-            alert('Ocurrio un error al obtener los links');
+            response.json().then(data => {
+                if(data.message == 'Token expired')
+                {
+                    alert('Tu sesion ha expirado');
+                    window.localStorage.removeItem('token');
+                    window.location.href = '/login';
+                }
+                alert(data.message);
+            });
         }
     });
 </script>

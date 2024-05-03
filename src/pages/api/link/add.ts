@@ -29,7 +29,7 @@ export const POST: APIRoute = async ({ request }) => {
             }
             return createLink(req.url, req.shortUrl, user.id);
       }catch(error){
-        return new Response(error.message, {status: 500});
+        return new Response(error.message, {status: 400});
       }
 
   }
