@@ -2,10 +2,18 @@
 import { ViewTransitions } from "astro:transitions";
 import { getLangFromUrl } from "@/i18n/utils";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import {languages,defaultLang} from "@/i18n/ui";
 interface Props {
 	title: string;
 }
-const lang = getLangFromUrl(Astro.url);
+var lang = getLangFromUrl(Astro.url);
+const langs = Object.entries(languages);
+
+//si lang no es un lenguaje soportado, se a defaultLang
+if (!langs.find(([key]) => key === lang)) {
+	lang = defaultLang;
+}
+
 const { title } = Astro.props;
 ---
 
