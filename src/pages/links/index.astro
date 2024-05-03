@@ -64,13 +64,11 @@ import Layout from "@/layouts/Layout.astro";
             document.querySelector('#linkShort').appendChild(link);
         }else{
             response.json().then(data => {
-                if(data.message == 'Token expired')
-                {
+                alert(data.message);
+            }).catch(err => {
                     alert('Tu sesion ha expirado');
                     window.localStorage.removeItem('token');
                     window.location.href = '/login';
-                }
-                alert(data.message);
             });
         }
     });
@@ -101,14 +99,13 @@ import Layout from "@/layouts/Layout.astro";
                 links.appendChild(li);
             });
         }else{
+            
             response.json().then(data => {
-                if(data.message == 'Token expired')
-                {
+                alert(data.message);
+            }).catch(err => {
                     alert('Tu sesion ha expirado');
                     window.localStorage.removeItem('token');
                     window.location.href = '/login';
-                }
-                alert(data.message);
             });
         }
     });
