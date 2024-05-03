@@ -1,0 +1,24 @@
+---
+    const { home } = Astro.props; 
+---
+<input type="hidden" id="home" value={home}>
+
+<slot />
+
+<script is:inline>
+    try{
+        
+        const home = document.getElementById('home').value;
+        
+        const token = window.localStorage.getItem('token');
+        
+        if(!token) throw new Error('Token no encontrado');
+
+        if(home) window.location.href = home;
+        
+
+    }catch(error){
+        if(!window.localStorage.getItem('token')) window.localStorage.removeItem('token');
+        if(window.location.pathname !== '/login') window.location.href = '/login';
+    }
+</script>

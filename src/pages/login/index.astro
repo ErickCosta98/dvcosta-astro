@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Session from "@/components/Session.astro";
+---
+
+<Layout title="dvcCosta|Login" >
+    <Session home="/links">
+        <main class="z-[5]">
+            <!-- formulario de lgoin  -->
+            <div class="flex justify-center items-center h-screen">
+                <div class="bg-white p-8 rounded-lg shadow-lg w-96">
+                    <h2 class="text-2xl font-bold text-black text-center">Login</h2>
+                    <form id="form-login" class="mt-4">
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-800 font-bold">Email</label>
+                            <input type="email" name="email" id="email" class="w-full p-2 border text-gray-800 border-gray-300 rounded mt-1">
+                        </div>
+                        <div class="mb-6">
+                            <label for="password" class="block text-gray-800 font-bold">Password</label>
+                            <input type="password" name="password" id="password" class="w-full p-2 border text-gray-800 border-gray-300 rounded mt-1">
+                        </div>
+                        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold p-2 rounded">Login</button>
+                    </form>
+                </div>
+            </div>
+        
+        </main>
+    </Session>
+</Layout>
+
+
+<script is:inline>
+    //si ya esta cargado el contenido de la pagina
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('form-login');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            const response = await fetch('/api/auth', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            if(response.ok) {
+                //obtener el token de la respuesta y guardarlo en el localstorage
+                const { token } = await response.json();
+                localStorage.setItem('token', token);
+                //redirigir al usuario a la pagina de links
+                window.location.href = '/links';
+            }else{
+                //mostrar un mensaje de error
+                alert('Credenciales incorrectas');
+            }
+        });
+    });
+</script>

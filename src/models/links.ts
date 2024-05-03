@@ -1,0 +1,35 @@
+import { db,links,eq } from "astro:db";
+
+
+export const getLinkUrl = async (shortUrl: string) => {
+    const link = await db.select({url:links.url}).from(links).where(eq(links.shortUrl, shortUrl));
+    if (!link) {
+        return null;
+    }
+    return link[0];
+}
+
+export const createLink = async (url: string, shortUrl: string, userId:number) => {
+
+    try{
+        await db.insert(links).values([
+            {
+                url,
+                shortUrl,
+                user_id: userId,
+                created_at: new Date(),
+                updated_at: new Date(),
+                deleted_at: null
+            }
+        ]);
+        const response = {
+            "message": "Link created",
+            "shortUrl": shortUrl,
+        }
+        
+        return new Response(JSON.stringify(response), {status: 200});
+
+    }catch(error){
+        throw new Error(error.message);
+    }
+}

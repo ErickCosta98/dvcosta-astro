@@ -1,0 +1,1 @@
+export const secret:string = 'Kamyla199820';

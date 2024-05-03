@@ -1,0 +1,62 @@
+---
+import Session from "@/components/Session.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title="dvcCosta|ShotUrl">
+    <Session>
+        <main class="z-[5] w-full">
+            <!-- pagina para registrar un url y acortarla -->
+            <section class="flex items-center justify-center h-screen">
+                <div class="bg-[#030712] p-8 rounded-lg shadow-lg w-96">
+                <h1 class="text-4xl font-bold text-center">ShotUrl 🔗 </h1>
+                <p class="text-center">Acorta tus urls de manera sencilla</p>
+                <form id="form-url" class="flex flex-col items-center mt-4">
+                    <input type="text" name="url" id="url" required class="text-gray-800 w-full p-2 border border-gray-300 rounded-md" placeholder="Ingresa tu url">
+                    <!-- input shorUrl personalizado -->
+                    <input type="text" name="shortUrl" id="shortUrl" class="text-green-800 w-full p-2 mt-2 border border-gray-300 rounded-md" placeholder="Ingresa tu url personalizado">
+                    <button type="submit" class="w-full p-2 mt-2 bg-blue-500 text-white rounded-md">Acortar</button>
+                </form>
+                <div id="linkShort" class="flex flex-col items-center justify-center mt-4">
+                    <h2 class="text-2xl font-bold text-center">Tu link acortado</h2>
+                    <p class="text-center">Tu link acortado es:</p>
+                </div>
+                </div>
+            </section>
+            <!-- section para mostrar el link -->
+        </main>
+    </Session>
+</Layout>
+
+<script>
+    // script para acortar la url
+    document.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        //obtener el token en el localstorage
+        const token = localStorage.getItem('token');
+
+        const url = document.querySelector('#url').value;
+        const shortUrl = document.querySelector('#shortUrl').value;
+        const response = await fetch('/api/link/add', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ url, shortUrl })
+        });
+
+        if(response.ok) {
+            const data = await response.json();
+            //obtener la url actual
+            const urlActual = window.location.href;
+            //crear un etiqueta a para mostrar el link
+            const link = document.createElement('a');
+            link.href = `${urlActual}/${data.shortUrl}`;
+            link.textContent = `${urlActual}/${data.shortUrl}`;
+            document.querySelector('#linkShort').appendChild(link);
+        }else{
+            alert('Ocurrio un error al acortar la url');
+        }
+    });
