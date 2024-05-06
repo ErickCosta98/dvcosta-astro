@@ -4,22 +4,23 @@ import type { APIRoute } from "astro";
 
 import { getUser } from "@/models/users";
 
-import { validateRole, validateToken } from "@/utils/tokenValidation";
+import { getSession } from "auth-astro/server";
+
 
 export const GET: APIRoute = async ({ request }) => {
 
     try{
-        var token = request.headers.get("Authorization");
+        const session = await getSession(request);
 
-        await validateToken(token);
+        if (!session) {
+            return new Response('Unauthorized', {status: 401});
+        }
 
-        await validateRole(token, 1);
-
-        const user = await getUser(token);
+        const user = await getUser(session.user?.email!);
 
         return getLinks(user.id);
 
-    }catch(error){
+    }catch(error:any){
         return new Response(error.message, {status: 400});
     }
 

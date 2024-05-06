@@ -1,0 +1,22 @@
+---
+
+const key = Math.random().toString(36).slice(2, 11)
+
+var { url, ...attrs } = Astro.props
+attrs.class = `signout-${key} ${attrs.class ?? ''}`
+if(!url)  url = '/login'
+---
+
+<button {...attrs}>
+	<slot />
+</button>
+
+<script>
+	import { signOut } from 'auth-astro/client'
+	// @ts-ignore
+	window.signOut = signOut
+</script>
+
+<script define:vars={{ url, key }}>
+	document.querySelector(`.signout-${key}`)?.addEventListener('click', () => signOut({callbackUrl: url}))
+</script>

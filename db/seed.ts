@@ -1,7 +1,6 @@
 import { db,users,roles } from 'astro:db';
-import { secret } from "@/utils/const";
+import {hashPassword} from '@/lib/crypt-pasword';
 //importar el encriptador de contraseñas
-import  bcrypt  from 'bcrypt'
 // https://astro.build/db/seed
 export default async function seed() {
 
@@ -25,7 +24,7 @@ export default async function seed() {
 		{
 			name: 'Admin',
 			email: 'erickhcosta98@gmail.com',
-			password: await bcrypt.hash('Ulili1998@', 10),
+			password: hashPassword('Ulili1998@'),
 			role_id: 1,
 			created_at: new Date(),
 			updated_at: new Date(),

@@ -2,21 +2,28 @@
 import { createLink } from "@/models/links";
 import type { APIRoute } from "astro";
 import { getUser } from "@/models/users";
-import { validateRole, validateToken } from "@/utils/tokenValidation";
-
+import { validateRole } from "@/utils/tokenValidation";
+import { getSession } from "auth-astro/server";
 export const POST: APIRoute = async ({ request }) => {
       try{
             if (request.headers.get("Content-Type") !== "application/json") {
             throw new Error("Invalid request");
             }
+            const session = await getSession(request);
     
-            var token = request.headers.get("Authorization");
-    
-            await validateToken(token);
-    
-            await validateRole(token, 1);
+   
+            if (!session) {
+                return new Response('Unauthorized', {status: 401});
+            }
+            const user = await getUser(session.user?.email!);
+
+            if (!user) {
+                return new Response('User not found', {status: 404});
+            }
+
+            await validateRole(user, 1);
             
-            const user = await getUser(token);
+            
 
             const body = await request.json();
             const req = {
@@ -28,7 +35,7 @@ export const POST: APIRoute = async ({ request }) => {
                 req.shortUrl = Math.random().toString(36).substring(2, 7);
             }
             return createLink(req.url, req.shortUrl, user.id);
-      }catch(error){
+      }catch(error:any){
         return new Response(error.message, {status: 400});
       }
 

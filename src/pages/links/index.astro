@@ -1,11 +1,18 @@
 ---
-import Session from "@/components/Session.astro";
+import Logout from "@/components/Logout.astro";
+// import Session from "@/components/Session.astro";
 import Layout from "@/layouts/Layout.astro";
+import { getSession } from "auth-astro/server";
+const session = await getSession(Astro.request);
+if (!session) {
+    return Astro.redirect("/login");
+}
 ---
 
 <Layout title="dvcCosta|ShortUrl">
-    <Session>
+    <!-- <Session> -->
         <main class="z-[5] w-full">
+            <Logout> Logout </Logout>
             <!-- pagina para registrar un url y acortarla -->
             <section class="flex flex-col items-center justify-center h-screen">
                 <div class="bg-[#030712] p-8 rounded-lg shadow-lg w-96">
@@ -31,7 +38,7 @@ import Layout from "@/layouts/Layout.astro";
 
             </section>
         </main>
-    </Session>
+    <!-- </Session> -->
 </Layout>
 
 <script is:inline>
@@ -40,15 +47,12 @@ import Layout from "@/layouts/Layout.astro";
         e.preventDefault();
 
         //obtener el token en el localstorage
-        const token = localStorage.getItem('token');
-
         const url = document.querySelector('#url').value;
         const shortUrl = document.querySelector('#shortUrl').value;
         const response = await fetch('/api/link/add', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify({ url, shortUrl })
         });
@@ -62,14 +66,6 @@ import Layout from "@/layouts/Layout.astro";
             link.href = `${urlActual}/${data.shortUrl}`;
             link.textContent = `${urlActual}/${data.shortUrl}`;
             document.querySelector('#linkShort').appendChild(link);
-        }else{
-            response.json().then(data => {
-                alert(data.message);
-            }).catch(err => {
-                    alert('Tu sesion ha expirado');
-                    window.localStorage.removeItem('token');
-                    window.location.href = '/login';
-            });
         }
     });
 
@@ -77,12 +73,10 @@ import Layout from "@/layouts/Layout.astro";
     //obtener los links acortados del usuario
     window.addEventListener('load', async () => {
         //obtener el token en el localstorage
-        const token = localStorage.getItem('token');
         const response = await fetch('/api/link', {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
             }
         });
 
@@ -97,15 +91,6 @@ import Layout from "@/layouts/Layout.astro";
                 a.textContent = `${urlActual}/${link.shortUrl}`;
                 li.appendChild(a);
                 links.appendChild(li);
-            });
-        }else{
-            
-            response.json().then(data => {
-                alert(data.message);
-            }).catch(err => {
-                    alert('Tu sesion ha expirado');
-                    window.localStorage.removeItem('token');
-                    window.location.href = '/login';
             });
         }
     });

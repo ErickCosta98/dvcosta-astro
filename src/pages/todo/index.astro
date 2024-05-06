@@ -1,0 +1,19 @@
+---
+
+import Logout from "@/components/Logout.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getSession } from "auth-astro/server";
+const session = await getSession(Astro.request);
+if (!session) {
+    return Astro.redirect("/login");
+}
+---
+
+
+<!-- menu simple para navegar a la app todo o a shorturl -->
+<!-- el menu tiene que estar centrado y mostrar iconos que hagan referencia a la app -->
+<Layout title="dvCosta|ToDo" >
+            <main class="z-[5] w-full">
+                <Logout> Logout </Logout>
+            </main>
+</Layout>

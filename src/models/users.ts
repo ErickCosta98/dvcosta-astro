@@ -1,8 +1,9 @@
 import jsonwebtoken from 'jsonwebtoken';
-import  bcrypt  from 'bcrypt'
+import { comparePassword } from '@/lib/crypt-pasword';
 import {db,users,eq, sql} from 'astro:db';
 import { secret } from "@/utils/const";
 import type { LoginRequest } from '@/interfaces/login';
+import type { User } from '@auth/core/types';
 
 
 
@@ -14,7 +15,7 @@ export  const  login = async (req: LoginRequest) => {
         return new Response('User not found', {status: 404});
     }
     
-    if(await bcrypt.compare(req.password, user[0].password) === false){
+    if(comparePassword(req.password, user[0].password) === false){
         return new Response('Invalid password', {status: 401});
     }
     const token = jsonwebtoken.sign({id: user[0].id, name: user[0].name,email: user[0].email,role:user[0].role_id}, secret, {expiresIn: '1h'});
@@ -29,11 +30,26 @@ export  const  login = async (req: LoginRequest) => {
 }
 
 
+export const getUserFromDb = async(email: string,password:string) => {
+    
+    const user = await db.select().from(users).where(sql` email = ${email} AND deleted_at IS NULL`);
 
-export const getUser = async(token: string) => {
-    token = token.split(' ')[1];
-    const decoded:any = jsonwebtoken.verify(token, secret);
-    const user = await db.select().from(users).where(eq(users.id, decoded.id));
+    if (!user[0]) return null;
+
+    if(comparePassword(password, user[0].password) === false) return null;
+    const newUser: User = {
+        id: user[0].id.toString(),
+        email: user[0].email,
+        name: user[0].name,
+    }
+    return newUser;
+}
+
+
+
+export const getUser = async(email: string) => {
+
+    const user = await db.select().from(users).where(eq(users.email, email));
     if (!user[0]) {
         throw new Error('User not found');
     }

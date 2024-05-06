@@ -1,6 +1,7 @@
 import { db,links,eq } from "astro:db";
 
 
+
 export const getLinkUrl = async (shortUrl: string) => {
     const link = await db.select({url:links.url}).from(links).where(eq(links.shortUrl, shortUrl));
     if (!link) {
@@ -29,8 +30,8 @@ export const createLink = async (url: string, shortUrl: string, userId:number) =
         
         return new Response(JSON.stringify(response), {status: 200});
 
-    }catch(error){
-        throw new Error(error.message);
+    }catch(error: any){
+        throw new Error(error?.message);
     }
 }
 
@@ -40,7 +41,7 @@ export const getLinks = async (userId:number) => {
         const linksList = await db.select().from(links).where(eq(links.user_id, userId));
         return new Response(JSON.stringify(linksList), {status: 200});
     }
-    catch(error){
-        throw new Error(error.message);
+    catch(error: any){
+        throw new Error(error?.message);
     }
 }

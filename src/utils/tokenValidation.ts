@@ -1,12 +1,11 @@
 import jsonwebtoken from 'jsonwebtoken';
 import { secret } from "@/utils/const";
+import type { User } from '@auth/core/types';
 
-export const validateRole = async(token: string, role: number) => {
+export const validateRole = async(userdb: any, role: number) => {
+
     //quirtar bearer del token
-    token = token.split(' ')[1];
-
-    const decoded:any = jsonwebtoken.verify(token, secret);
-    if (decoded.role !== role) {
+    if (userdb.role_id !== role) {
         throw new Error('Unauthorized');
     }
 }
