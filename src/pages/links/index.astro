@@ -71,7 +71,7 @@ if (!session) {
 
 
     //obtener los links acortados del usuario
-    window.addEventListener('load', async () => {
+    window.addEventListener('DOMContentLoaded', async () => {
         //obtener el token en el localstorage
         const response = await fetch('/api/link', {
             method: 'GET',
