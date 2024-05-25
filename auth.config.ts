@@ -15,6 +15,7 @@ export default defineConfig({
             credentials: {
                 email: {},
                 password: {},
+                
             },
             authorize: async (credentials: any)  =>  { 
                 //si usuario y contraseña son null
@@ -30,4 +31,9 @@ export default defineConfig({
             },
         }),
     ],
+    session: {
+        //una hora
+       maxAge: 60 * 60,
+       updateAge: 60,
+    },
 });
