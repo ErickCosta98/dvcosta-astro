@@ -3,9 +3,11 @@ import tailwind from "@astrojs/tailwind";
 import db from "@astrojs/db";
 import vercel from "@astrojs/vercel/serverless";
 import auth from "auth-astro";
+import react from "@astrojs/react";
+
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), db(), auth()],
+  integrations: [tailwind(), db(), auth(), react()],
   build: {
     inlineStylesheets: "always"
   },
@@ -16,12 +18,13 @@ export default defineConfig({
   },
   output: 'server',
   adapter: vercel(),
-  vite:{
+  vite: {
     build: {
-			cssMinify: "lightningcss",
-		},
-		ssr: {
-			noExternal: ["path-to-regexp"],
-		}
+      cssMinify: "lightningcss"
+    },
+    ssr: {
+      noExternal: ["path-to-regexp"]
+    },
+    assetsInclude: ["**/*.glb","**/*.gltf"]
   }
 });

@@ -1,4 +1,5 @@
 ---
+import { useRef } from "react"
 import Layout from "@/layouts/Layout.astro"
 import Header from "@/sections/Header.astro"
 import AboutMe from "@/sections/AboutMe.astro"
@@ -12,31 +13,39 @@ import { getLangFromUrl } from '@/i18n/utils';
 import { useTranslations } from '@/i18n/utils';
 import CardSkill from "@/components/CardSkill.astro"
 import ProfileCheck from "@/components/icons/ProfileCheck.astro"
+import { motion, useAnimation } from "framer-motion";
+import { textVariant } from "@/utils/motion";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
+const wrapperRef = Astro.self
+
 ---
 
-
 <Layout title="dvcCosta">
-    <Header/>
-    <main class="px-4 z-[5]">
-    <SectionContainer id="home" class="py-16 md:py-36">
-        <Hero>
+  <Header/>
+    <main class="wrapper z-[5]">
+    <SectionContainer id="home" class="z-10">
+        <Hero scrollContainer = {wrapperRef} >
         </slot>
         </Hero>
     </SectionContainer>
-    <div class="space-y-24">
-        <SectionContainer id="experiencia">
-          <h2
+        <SectionContainer id="experiencia" class="bg-[#010717] mt-[-2px] pt-5">
+          <div class="text-center md:text-left md:px-20 lg:px-96">
+           <motion.div variants={textVariant()}>
+             <h2
             class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-white"
           >
             <Briefcase class="size-8" />
             {t("Work")}
           </h2>
+          </motion.div>
           <Experience />
+          </div>  
+          
         </SectionContainer>
-        <SectionContainer id="habilidades">
+        <SectionContainer id="habilidades" class="bg-[#010717] pt-5">
+          <div class="text-center md:text-left md:px-20 lg:px-96">
           <h2
             class="flex items-center mb-6 text-3xl font-semibold gap-x-3text-white"
           >
@@ -44,10 +53,10 @@ const t = useTranslations(lang);
             {t("Skills")}
           </h2>
           <CardSkill />
+        </div>
         </SectionContainer>
-
-    
-        <SectionContainer id="sobre-mi">
+        <SectionContainer id="sobre-mi" class="bg-[#010717] pt-5">
+          <div class="text-center md:text-left md:px-20 lg:px-96">
           <h2
             class="flex items-center mb-6 text-3xl font-semibold gap-x-8 text-black/80 dark:text-white"
           >
@@ -55,8 +64,10 @@ const t = useTranslations(lang);
             {t("About")}
           </h2>
           <AboutMe />
+        </div>
         </SectionContainer>
-      </div>
+        <SectionContainer id="footer" class="bg-[#010717] pt-5">
+        <Footer/>
+        </SectionContainer>
     </main>
-    <Footer/>
 </Layout>

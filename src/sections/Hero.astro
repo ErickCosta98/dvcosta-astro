@@ -1,17 +1,44 @@
 ---
-import Badge from "@/components/Badge.astro";
 import SocialPill from "@/components/SocialPill.astro";
 import MailIcon from "@/components/icons/Mail.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
 import { getLangFromUrl } from "@/i18n/utils";
 import { useTranslations } from "@/i18n/utils";
+import Position from "@/components/Position";
+import SpacemanCanvas from "@/components/Spaceman";
+
+//recibir scroll container del padre
 
 const  t  = useTranslations(getLangFromUrl(Astro.url));
+
+const { scrollContainer } = Astro.props;
+
 ---
 
-<div class="max-w-xl">
-    
-    <h1
+
+
+<div class="parallax">
+  <div class='parallax__content absolute top-[10%] sm:top-[16%] lg:top-[24%] w-full mx-auto lg:pl-[38vh] lg:pr-[30vh] xl:pl-96 xl:pr-72 2xl:px-40 3xl:px-60 flex flex-col lg:flex-row items-start z-10'>
+    <div class="flex-1 lg:mb-0">
+      <h1 class='font-medium text-gray-300 text-[40px] xs:text-[50px] sm:text-[68px] md:text-[60px] lg:text-[100px] 2xl:text-[100px] leading-[110px] 2xl:leading-[120px]'>
+        {t("Greeting")} 
+      </h1>
+      <Position/>
+    </div>
+    <div class="flex-1 flex justify-start lg:justify-center lg:justify-end mt-4 sm:mt-14 ml-8 xs:ml-[-4vh] sm:ml-[-17vh] md:ml-[-26vh] lg:mt-10 2xl:mt-0">
+      <p set:html={ t("GreetingText")} class='font-bold text-[20px] sm:text-[26px] md:text-[30px] 2xl:text-[40px] sm:leading-[36px] md:leading-[40px] 2xl:leading-[60px] max-w-sm 2xl:max-w-l text-white dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibol text-left'>
+      </p>
+    </div>
+  </div>
+
+  <img class="parallax__stars" src="../parallax/1Stars.svg" alt="" />
+  <img class="parallax__planets" src="../parallax/2Planets.svg" alt="" />
+  <img class="parallax__mountain1" src="../parallax/3Mountain.svg" alt="" />
+  <img class="parallax__mountain2" src="../parallax/4Mountain.svg" alt="" />
+  <img class="parallax__crater" src="../parallax/5Crater.svg" alt="" />
+  <img class="parallax__sun" src="../parallax/6Sun.svg" alt="" />
+  
+    <!-- <h1
       class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
     >
      {t("Greeting")} 
@@ -30,7 +57,7 @@ const  t  = useTranslations(getLangFromUrl(Astro.url));
         <LinkedInIcon class="size-4" />
         LinkedIn
       </SocialPill>
-    </nav>
+    </nav> -->
     <!-- <div class="flex gap-4 mb-4">
       <a
         href="/cv.pdf"
@@ -41,3 +68,5 @@ const  t  = useTranslations(getLangFromUrl(Astro.url));
       </a>
     </div> -->
   </div>
+
+  

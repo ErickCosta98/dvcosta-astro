@@ -11,7 +11,7 @@ export const languages = {
     en: {
         "About": "About me",
         "Greeting":"Hi! I'm Erick",
-        "GreetingText": "+3 years of experience, <strong>Computer systems engineer and full stack developer</strong> from Chiapas, Mexico. Specialized in web and mobile development, with knowledge in technologies such as ASP .NET, C#, React, React Native, Laravel, Flutter, among others.",
+        "GreetingText": "+3 years of experience, <strong>Computer systems engineer and full stack developer</strong> from Chiapas, Mexico.",
         "AboutText": "<p>Hello! I'm Erick Hernandez. I started programming when I was 20 years old. Currently, <strong>I am working for Nuup</strong>, an organization that focuses on providing technology, consultancy, and partnerships to accelerate more sustainable agri-food production and trade.</p>      <p>My knowledge and skills have led me to work in <strong>multinational companies</strong>, such as Grupo Salinas.</p><p>I have experience developing and implementing large-scale enterprise software, such as <strong>implementing digital record systems and advanced electronic signature</strong>.</p>",
         "Work": "Work experience",
         "WorkText": "In my years of experience as a full-stack developer, I have worked with various languages and frameworks to build enterprise applications, such as CRM and XML reconciliation systems. Additionally, I specialize in implementing advanced digital signature for official documents, complying with NOM 151.",
@@ -96,7 +96,7 @@ export const languages = {
     es: {
         "About": "Sobre mí",
         "Greeting":"¡Hola! Soy Erick",
-        "GreetingText": "+3 años de experiencia, <strong>Ingeniero en sistemas computacionales y desarrollador full stack</strong> de Chiapas, México. Especializado en el desarrollo web y móvil, con conocimientos en tecnologías como ASP .NET, C#, React, React Native, Laravel, Flutter, entre otras.",
+        "GreetingText": "+3 años de experiencia, <strong>Ingeniero en sistemas computacionales y desarrollador full stack</strong> de Chiapas, México.",
         "AboutText": "<p>¡Hola! Soy Erick Hernández. Empecé en la programación cuando tenía 20 años. Actualmente <strong>me encuentro trabajando para Nuup</strong>, una organización que se enfoca en proveer tecnología, asesoría y alianzas para acelerar la producción y el comercio agroalimentario más sustentable.</p><p>Mis conocimientos y habilidades me llevaron a trabajar en <strong>empresas multinacionales</strong>, como lo es Grupo Salinas.</p><p>Tengo experiencia desarrollando e implementando software empresarial de gran escala, como <strong>la implementación de sistemas de expedientes digitales y firma electrónica avanzada</strong>.</p>",
         "Work": "Experiencia",
         "WorkText": "En mis años de experiencia como desarrollador full stack, he trabajado con diversos lenguajes y frameworks para construir aplicativos empresariales, tales como CRM y sistemas de conciliación de XML. Además, me especializo en la implementación de firma digital avanzada para documentos oficiales, cumpliendo con la NOM 151.",
