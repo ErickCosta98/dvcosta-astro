@@ -19,7 +19,7 @@
     "@tailwindcss/typography": "^0.5.13",
     "@vercel/analytics": "^1.2.2",
     "@vercel/speed-insights": "^1.0.10",
-    "astro": "^4.7.0",
+    "astro": "^4.16.18",
     "auth-astro": "^4.1.1",
     "gsap": "^3.12.5",
     "i18n": "^0.15.1",
